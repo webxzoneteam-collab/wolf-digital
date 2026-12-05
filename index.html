@@ -1397,7 +1397,7 @@
       const width = container.clientWidth || 500;
       const height = container.clientHeight || 500;
       const camera = new THREE.PerspectiveCamera(isMobile ? 42 : 68, width / height, 0.1, 100);
-      camera.position.set(0, 0.12, isMobile ? 7.2 : 10.5);
+      camera.position.set(0, 0.12, isMobile ? 7.2 : 11.5);
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
       renderer.setSize(width, height);
@@ -1421,7 +1421,7 @@
 
       // Master Wolf Sculpture Group
       const wolfGroup = new THREE.Group();
-      wolfGroup.scale.setScalar(isMobile ? 1.02 : 3.15);
+      wolfGroup.scale.setScalar(isMobile ? 1.02 : 4.15);
       scene.add(wolfGroup);
 
       // Materials: Faceted Metallic Dark Armor + Electric Wireframe Overlay
@@ -1842,9 +1842,9 @@
       return `
         <div class="page-enter">
           <!-- FULL-SCREEN CINEMATIC HERO SECTION -->
-          <section class="relative min-h-[92vh] flex items-center pt-0 pb-12 lg:pb-20 overflow-visible">
+          <section class="relative min-h-0 flex items-start pt-0 pb-12 lg:pb-20 overflow-visible">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
 
                 <!-- Left Hero Typography & CTAs -->
                 <div class="lg:col-span-6 relative z-10 space-y-7 text-left">
