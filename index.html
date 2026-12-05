@@ -1396,8 +1396,8 @@
 
       const width = container.clientWidth || 500;
       const height = container.clientHeight || 500;
-      const camera = new THREE.PerspectiveCamera(isMobile ? 42 : 68, width / height, 0.1, 100);
-      camera.position.set(0, 0.12, isMobile ? 7.2 : 11.5);
+      const camera = new THREE.PerspectiveCamera(isMobile ? 42 : 52, width / height, 0.1, 150);
+      camera.position.set(0, 0, isMobile ? 8 : 16);
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
       renderer.setSize(width, height);
@@ -1421,7 +1421,7 @@
 
       // Master Wolf Sculpture Group
       const wolfGroup = new THREE.Group();
-      wolfGroup.scale.setScalar(isMobile ? 1.02 : 4.15);
+      wolfGroup.scale.setScalar(isMobile ? 1.02 : 3.55);
       scene.add(wolfGroup);
 
       // Materials: Faceted Metallic Dark Armor + Electric Wireframe Overlay
@@ -1588,6 +1588,23 @@
         });
       }
 
+      // Fit the complete 3D wolf inside the transparent canvas with breathing room.
+      const wolfBounds = new THREE.Box3().setFromObject(wolfGroup);
+      const wolfSize = wolfBounds.getSize(new THREE.Vector3());
+      const wolfCenter = wolfBounds.getCenter(new THREE.Vector3());
+      const fitWolfCamera = () => {
+        const aspect = Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1);
+        camera.aspect = aspect;
+        camera.updateProjectionMatrix();
+        const halfFovTangent = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+        const verticalFit = wolfSize.y / (2 * halfFovTangent);
+        const horizontalFit = wolfSize.x / (2 * halfFovTangent * aspect);
+        const distance = Math.max(verticalFit, horizontalFit) * 1.22 + wolfSize.z * 0.35;
+        camera.position.set(0, wolfCenter.y, Math.max(distance, isMobile ? 7.5 : 10));
+        camera.lookAt(0, wolfCenter.y, 0);
+      };
+      fitWolfCamera();
+
       // Interactive Drag-to-Rotate Support on Hero Canvas
       let isDragging = false;
       let prevMouseX = 0, prevMouseY = 0;
@@ -1632,9 +1649,8 @@
         if (!container) return;
         const w = container.clientWidth || 400;
         const h = container.clientHeight || 400;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        fitWolfCamera();
       };
       window.addEventListener('resize', handleResize);
 
@@ -1900,14 +1916,10 @@
 
                 <!-- Right Interactive 3D Cyber-Wolf Canvas -->
                 <!-- Right Interactive 3D Cyber-Wolf Canvas (Borderless & Frameless Out-of-Box) -->
-                <div class="lg:col-span-6 relative z-0 flex flex-col items-center justify-center">
-                  <div id="hero-wolf-container" class="relative w-full h-[400px] sm:h-[480px] lg:w-[160%] lg:-ml-[30%] lg:h-[980px] flex items-center justify-center select-none overflow-visible">
-                    <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-sky-500/20 via-blue-600/15 to-purple-600/25 blur-3xl pointer-events-none absolute"></div>
-                    <canvas id="hero-wolf-canvas" class="relative z-10 w-full h-full bg-transparent border-0 shadow-none cursor-grab active:cursor-grabbing"></canvas>
+                <div class="lg:col-span-6 relative z-0 flex items-center justify-center min-w-0">
+                  <div id="hero-wolf-container" class="relative w-full h-[420px] sm:h-[520px] lg:w-[145%] lg:-ml-[18%] lg:h-[760px] flex items-center justify-center select-none overflow-visible">
+                    <canvas id="hero-wolf-canvas" class="absolute inset-0 block w-full h-full bg-transparent border-0 shadow-none cursor-grab active:cursor-grabbing"></canvas>
                   </div>
-                  <span class="mt-2 text-[11px] uppercase tracking-[0.22em] text-sky-300/80 font-display pointer-events-none">
-                    Interactive 3D Wolf &bull; Drag or Move Cursor
-                  </span>
                 </div>
 
               </div>
