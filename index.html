@@ -1396,8 +1396,8 @@
 
       const width = container.clientWidth || 500;
       const height = container.clientHeight || 500;
-      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-      camera.position.set(0, 0.12, isMobile ? 7.2 : 8.4);
+      const camera = new THREE.PerspectiveCamera(isMobile ? 42 : 68, width / height, 0.1, 100);
+      camera.position.set(0, 0.12, isMobile ? 7.2 : 10.5);
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
       renderer.setSize(width, height);
